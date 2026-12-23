@@ -1,0 +1,71 @@
+<!doctype html>
+<!-- Source of the README images. Render every scene with ./render.sh; preview one with images.html?scene=cover&lang=es -->
+<html lang="en"><head><meta charset="utf-8"><title>README images</title>
+<style>
+
+@font-face{font-family:"Inter";src:url("fonts/inter-latin-wght-normal.woff2") format("woff2");font-weight:100 900}
+@font-face{font-family:"JetBrains Mono";src:url("fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");font-weight:400}
+
+:root{--bg:#0c0616;--fg:#faf7ff;--dim:#b9adcb;--acc:#cf9bff;--on:#1a0730;--card:#170d28;--line:#382653;--soft:#2a1247;--glow:#b44cff33;--sans:"Inter",sans-serif;--head:"Inter",sans-serif;--mono:"JetBrains Mono",monospace;--h1:112px}
+*{box-sizing:border-box;margin:0}
+body{width:1600px;height:100vh;background:var(--bg);color:var(--fg);font-family:var(--sans);position:relative;overflow:hidden;font-size:22px;line-height:1.4}
+body::before{content:"";position:absolute;inset:0;background:radial-gradient(900px 420px at 78% -8%,var(--glow),transparent 70%),radial-gradient(700px 360px at 0% 110%,var(--glow),transparent 70%)}
+main{position:absolute;inset:0;padding:56px 88px;display:flex}
+.mono{font-family:var(--mono)}.dim{color:var(--dim)}.acc{color:var(--acc)}
+.k{font:20px var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--dim)}.k b{color:var(--acc);font-weight:400}
+.cover{align-items:center;gap:72px;width:100%}.cover>div:first-child{flex:1}
+.brand{display:flex;align-items:center;gap:30px;margin:30px 0 26px}.brand svg,.brand img{width:104px;height:104px;flex:none}
+h1{font:700 var(--h1,104px)/1 var(--head);letter-spacing:-.035em;white-space:nowrap}
+.tag{font:600 40px/1.25 var(--head);letter-spacing:-.01em}.tag span{display:block;color:var(--acc);font-weight:500}
+.chips{display:flex;flex-wrap:wrap;gap:12px;margin-top:34px}.chip{font:18px var(--mono);border:1px solid var(--line);border-radius:99px;padding:8px 18px;color:var(--dim)}
+.panel,.card{background:var(--card);border:1px solid var(--line);border-radius:18px}
+.panel{width:640px;padding:28px;box-shadow:0 30px 80px #0007}
+.bar{display:flex;justify-content:space-between;align-items:center;font:18px var(--mono);color:var(--dim);padding-bottom:18px;border-bottom:1px solid var(--line);margin-bottom:14px}
+.row{display:flex;align-items:center;gap:18px;padding:14px 16px;border-radius:12px}.row.on{background:var(--soft)}
+.row .v{font:20px var(--mono);color:var(--acc);width:74px;flex:none}.row small{display:block;font-size:18px;color:var(--dim)}
+.pill{margin-left:auto;font:17px var(--mono);padding:5px 14px;border-radius:99px;border:1px solid var(--line);color:var(--dim);white-space:nowrap}.pill.on{background:var(--acc);border-color:var(--acc);color:var(--on)}
+.stage{flex-direction:column;width:100%;display:flex}
+h2{font:700 46px/1.15 var(--head);letter-spacing:-.02em;margin-bottom:36px}
+.flow{display:flex;align-items:stretch;flex:1}.col{flex:1;display:flex;flex-direction:column}.col .k{margin-bottom:16px;font-size:18px}
+.card{padding:26px;flex:1}.card.hot{border-color:var(--acc);background:var(--soft)}
+.card h3{font:600 29px/1.2 var(--head);margin-bottom:12px}.card p{color:var(--dim);font-size:21px}
+.card li{list-style:none;padding:9px 0;border-top:1px solid var(--line);font-size:21px}.card ul{padding:0;margin-top:14px}
+.arr{width:84px;flex:none;display:grid;place-items:center;padding-top:40px}.arr svg{width:46px}
+.foot{margin-top:28px;font-size:22px;color:var(--dim);display:flex;gap:14px;align-items:center}.foot::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--acc);flex:none}
+.grid{display:grid;gap:20px;flex:1}.g2{grid-template-columns:repeat(2,1fr)}.g3{grid-template-columns:repeat(3,1fr)}.g4{grid-template-columns:repeat(4,1fr)}
+.big{font:600 40px var(--mono);color:var(--acc);margin-bottom:14px}
+.stack{display:flex;flex-direction:column;gap:18px;flex:1}.stack .card{display:flex;flex-direction:column;justify-content:center}
+.msg{padding:16px 20px;border-radius:16px;margin-top:14px}.me{background:var(--acc);color:var(--on);margin-left:90px;border-bottom-right-radius:4px}.ai{border:1px solid var(--line);margin-right:30px;border-bottom-left-radius:4px}
+.line{display:flex;justify-content:space-between;border-top:1px solid var(--line);padding:9px 0;font-size:20px}
+.meter{height:12px;border-radius:9px;background:var(--line);width:220px;margin-left:auto}.meter i{display:block;height:100%;border-radius:9px;background:var(--acc)}
+</style></head><body><main id="m"></main><script>
+const q=new URLSearchParams(location.search),es=q.get("lang")==="es",L=(en,s)=>es?s:en;
+const arr='<div class="arr"><svg viewBox="0 0 46 24" fill="none" stroke="var(--acc)" stroke-width="3"><path d="M0 12h42M32 2l11 10-11 10"/></svg></div>';
+const chips=a=>'<div class="chips">'+a.map(c=>`<span class="chip">${c}</span>`).join("")+'</div>';
+const cover=(o)=>`<div class="cover" style="display:flex"><div><div class="k">${o.kicker}</div><div class="brand">${o.logo}<h1>${o.name}</h1></div><div class="tag">${o.tag}<span>${o.tag2}</span></div>${chips(o.chips)}</div><div class="panel">${o.panel}</div></div>`;
+const card=(h,p,li,hot)=>`<div class="card${hot?" hot":""}"><h3>${h}</h3>${p?`<p>${p}</p>`:""}${li?`<ul>${li.map(x=>`<li>${x}</li>`).join("")}</ul>`:""}</div>`;
+const col=(k,...c)=>`<div class="col"><div class="k">${k}</div>${c.length>1?`<div class="stack">${c.join("")}</div>`:c[0]}</div>`;
+const flow=(t,cols,foot)=>`<div class="stage"><h2>${t}</h2><div class="flow">${cols.join(arr)}</div><div class="foot">${foot}</div></div>`;
+const grid=(t,n,cards,foot)=>`<div class="stage"><h2>${t}</h2><div class="grid g${n}">${cards.join("")}</div>${foot?`<div class="foot">${foot}</div>`:""}</div>`;
+const scenes={
+cover:()=>cover({kicker:L("<b>Self-hosted</b> · open source · by Aurora33","<b>En tu servidor</b> · código abierto · de Aurora33"),logo:`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256" aria-hidden="true"><defs><linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#b44cff"/><stop offset=".55" stop-color="#8b2be2"/><stop offset="1" stop-color="#4c1d95"/></linearGradient><linearGradient id="sun" gradientUnits="userSpaceOnUse" x1="0" y1="78" x2="0" y2="136"><stop offset="0" stop-color="#ffe3a3"/><stop offset=".6" stop-color="#ff9a8b"/><stop offset="1" stop-color="#ff5fa2"/></linearGradient><linearGradient id="glow" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#fff" stop-opacity=".2"/><stop offset=".5" stop-color="#fff" stop-opacity="0"/></linearGradient><clipPath id="sky"><rect x="0" y="0" width="256" height="136"/></clipPath></defs><rect width="256" height="256" rx="56" fill="url(#bg)"/><rect width="256" height="256" rx="56" fill="url(#glow)"/><circle cx="128" cy="136" r="58" fill="url(#sun)" clip-path="url(#sky)"/><g fill="none" stroke-linecap="round"><path d="M40 136 H216" stroke="#fff" stroke-width="12"/><path d="M64 164 q16 -8 32 0 t32 0 t32 0 t32 0" stroke="#ffc4d6" stroke-width="10" opacity=".95"/><path d="M88 190 q10 -6 20 0 t20 0 t20 0 t20 0" stroke="#ffc4d6" stroke-width="9" opacity=".7"/><path d="M112 213 q8 -5 16 0 t16 0" stroke="#ffc4d6" stroke-width="8" opacity=".45"/></g></svg>`,name:"Mirage",
+ tag:L("Publish a page in seconds.","Publica una página en segundos."),tag2:L("Drop a folder or ask your AI.","Suelta una carpeta o pídelo a tu IA."),
+ chips:["HTML · Markdown · ZIP","Docker","CLI · MCP · API"],
+ panel:`<div class="bar"><span>✦ Claude · mirage</span><span class="acc">MCP</span></div><div class="msg me">${L("Publish this report for 7 days.","Publica este reporte por 7 días.")}</div><div class="msg ai">${L("Done. Here is your link:","Listo. Este es tu enlace:")}<div class="mono acc" style="margin-top:10px;font-size:20px">mirage.example.com/s/${L("q4-report","reporte-q4")}/</div></div><div style="margin-top:20px">`+[[L("Expires","Caduca"),L("in 7 days","en 7 días")],[L("Password","Contraseña"),L("optional","opcional")],[L("Version","Versión"),"v1"]].map(r=>`<div class="line"><span>${r[0]}</span><b class="acc">${r[1]}</b></div>`).join("")+`</div>`}),
+"how-it-works":()=>flow(L("From a folder to a link","De una carpeta a un enlace"),[
+ col(L("1 · Send it","1 · Envíalo"),card(L("From the panel","Desde el panel"),L("Drag a folder, a .zip, HTML or Markdown.","Arrastra una carpeta, un .zip, HTML o Markdown.")),card(L("From your AI or terminal","Desde tu IA o terminal"),L("MCP, the mirage command or the API.","MCP, el comando mirage o la API."))),
+ col(L("2 · Your Mirage","2 · Tu Mirage"),card("Mirage",L("One container on your computer or server.","Un contenedor en tu computadora o servidor."),[L("Keeps previous versions","Guarda versiones anteriores"),L("Isolates each page from the panel","Aísla cada página del panel"),"Node 24 + SQLite"],1)),
+ col(L("3 · Share it","3 · Compártelo"),card(L("A link that works","Un enlace listo"),`<span class="mono acc">/s/${L("my-report","mi-reporte")}/</span>`),card(L("On your terms","Con tus reglas"),L("Expiry date, password and one-click rollback.","Caducidad, contraseña y volver atrás con un clic.")))],
+ L("Republishing keeps the same link.","Al volver a publicar, el enlace es el mismo.")),
+features:()=>grid(L("What it includes","Lo que incluye"),3,[
+ card(L("Links that expire","Enlaces que caducan"),L("1 hour, 1 day, 7 days, 30 days or never.","1 hora, 1 día, 7 días, 30 días o nunca."),null,1),
+ card(L("Versions","Versiones"),L("Keeps the last 5 by default. Restore any of them.","Guarda las últimas 5 por defecto. Restaura cualquiera.")),
+ card(L("Passwords","Contraseñas"),L("Protect any page with its own password.","Protege cada página con su propia contraseña.")),
+ card(L("Teams","Equipos"),L("Shared workspaces, roles and invitations.","Espacios compartidos, roles e invitaciones.")),
+ card(L("Notes and tags","Notas y etiquetas"),L("Private notes and colored tags to find things.","Notas privadas y etiquetas de color para encontrar todo.")),
+ card(L("Statistics","Estadísticas"),L("Views without cookies or stored IPs.","Vistas sin cookies y sin guardar IP."))])
+};
+document.documentElement.lang=es?"es":"en";
+const pick=Object.entries(scenes).find(([name])=>name===q.get("scene"))||Object.entries(scenes)[0];
+m.innerHTML=pick[1]();
+</script></body></html>

@@ -1,0 +1,37 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: npm
+      - run: npm ci
+      - run: npm test
+      - run: node --check cli/mirage.mjs && sh -n cli/install.sh && bash -n deploy/vps/deploy.sh
+
+  docker:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - name: Build image
+        run: docker build -t mirage:ci .
+      - name: Smoke test container
+        run: |
+          docker run -d --name mirage-ci -p 3000:3000 -e ADMIN_EMAIL=ci@example.com mirage:ci
+          for i in $(seq 1 30); do
+            if curl -fsS http://127.0.0.1:3000/healthz; then echo; exit 0; fi
+            sleep 1
+          done
+          docker logs mirage-ci
+          exit 1
